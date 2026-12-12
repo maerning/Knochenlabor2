@@ -182,6 +182,11 @@ table.tb{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}table
 .hint{font-size:14px;color:#3b5560;margin-top:4px}
 .lvc{display:block;width:100%;text-align:left;background:#fff;border:2.5px solid var(--lb);border-radius:14px;padding:10px 14px;margin:8px 0;cursor:pointer;font-size:18px;color:var(--dk)}.lvc:hover{border-color:var(--dk);background:var(--lt)}
 .irow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.irow figure{margin:0;background:var(--lt);border-radius:12px;padding:6px;text-align:center}.irow svg{width:100%;max-height:120px}.irow figcaption{font-weight:700;color:var(--dk);font-size:14px}
+@media(max-width:640px){.top{gap:6px;padding:8px 10px}.top .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:20px}
+.xp{padding:3px 8px 3px 3px}.xp .bar,.xp .rkn{display:none}.top .stamps{white-space:nowrap;font-size:13px}
+#bHome{flex:none;white-space:nowrap;padding:5px 9px;font-size:14px}.sthead h2{font-size:26px}}
+@media(max-width:370px){.top .stamps{display:none}}
+.kihint{text-align:center;font-size:12.5px;color:#5b7a85;padding:18px 12px 22px;margin-top:10px;border-top:1px solid #0d5c6b22}
 </style></head><body>
 <div id="app">
 <div class="top"><div class="t" id="ttl">Knochen-Labor</div><span class="stamps" id="stc"></span><button id="bHome">🏠 Labor</button></div>
@@ -1046,6 +1051,8 @@ finish=function(id){if(V2[id]&&!_bossWin){window._v2forDone&&_v2forDone();return
 
 /* XP fürs Entdecken */
 document.addEventListener('click',e=>{const d=e.target.closest('#p_for .dot');if(!d)return;const t=d.querySelector('text');if(t&&t.textContent.trim()==='?')addXP(5,e)},true);
+/* KI-Hinweis unten */
+(function(){const f=document.createElement('footer');f.className='kihint';f.textContent='Dieser Raum wurde mit Claude erstellt. Die Bilder stammen von Gemini, die Stimmen sind KI-Stimmen.';document.body.appendChild(f)})();
 
 /* ---------- Inhalte Tisch 7.1 ---------- */
 V2.g1={video:'kl_v_g1.mp4',
